@@ -48,6 +48,18 @@
                 android:value=".activity.MainActivity" />
         </activity>
 
+        <!-- AI-assisted change: Standalone activity for the additive global vocable search. -->
+        <activity
+            android:name=".activity.VocableSearchActivity"
+            android:label="@string/activity_vocable_search_title"
+            android:parentActivityName=".activity.MainActivity"
+            android:windowSoftInputMode="stateVisible|adjustResize"
+            tools:ignore="UnusedAttribute">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activity.MainActivity" />
+        </activity>
+
         <receiver
             android:name=".receiver.ReminderReceiver"
             android:enabled="true" />

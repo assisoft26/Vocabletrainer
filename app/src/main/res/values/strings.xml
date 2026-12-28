@@ -221,4 +221,17 @@
     <string name="fragment_test_settings_classic_all_meanings_check_box">Test all meanings</string>
     <string name="fragment_test_settings_rate_new">New Vocables only</string>
     <string name="ic_action_search">Search</string>
+
+    <!-- AI-assisted change: Texts of the dedicated global vocable search screen. -->
+    <string name="activity_vocable_search_title">Search vocables</string>
+    <string name="vocable_search_hint">Search all vocables</string>
+    <string name="vocable_search_field_first_meaning">First meaning</string>
+    <string name="vocable_search_field_second_meaning">Second meaning</string>
+    <string name="vocable_search_field_hint">Hint</string>
+    <string name="vocable_search_field_unit">Unit</string>
+    <string name="vocable_search_prompt">Enter a search term to search all vocables.</string>
+    <string name="vocable_search_no_fields">Select at least one search field.</string>
+    <string name="vocable_search_no_results">No vocables found.</string>
+    <string name="vocable_search_found">found</string>
+    <string name="vocable_search_result_unit">Unit: %1$s</string>
 </resources>

@@ -184,4 +184,17 @@
     <string name="fragment_test_settings_classic_all_meanings_check_box">Alle Bedeutungen abfragen</string>
     <string name="fragment_test_settings_rate_new">Nur neue Vokabeln</string>
     <string name="ic_action_search">Suchen</string>
+
+    <!-- AI-assisted change: Texte des eigenständigen Suchbildschirms für alle Vokabeln. -->
+    <string name="activity_vocable_search_title">Vokabeln durchsuchen</string>
+    <string name="vocable_search_hint">Alle Vokabeln durchsuchen</string>
+    <string name="vocable_search_field_first_meaning">Erste Bedeutung</string>
+    <string name="vocable_search_field_second_meaning">Zweite Bedeutung</string>
+    <string name="vocable_search_field_hint">Hinweis</string>
+    <string name="vocable_search_field_unit">Lektion</string>
+    <string name="vocable_search_prompt">Suchbegriff eingeben, um alle Vokabeln zu durchsuchen.</string>
+    <string name="vocable_search_no_fields">Mindestens ein Suchfeld auswählen.</string>
+    <string name="vocable_search_no_results">Keine Vokabeln gefunden.</string>
+    <string name="vocable_search_found">gefunden</string>
+    <string name="vocable_search_result_unit">Lektion: %1$s</string>
 </resources>
