@@ -234,4 +234,5 @@
     <string name="vocable_search_no_results">No vocables found.</string>
     <string name="vocable_search_found">found</string>
     <string name="vocable_search_result_unit">Unit: %1$s</string>
+    <string name="menu_vocable_list_global_search">Search all vocables</string>
 </resources>

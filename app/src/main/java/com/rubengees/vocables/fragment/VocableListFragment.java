@@ -23,6 +23,7 @@ import android.widget.TextView;
 
 import com.rubengees.vocables.R;
 import com.rubengees.vocables.activity.TransferActivity;
+import com.rubengees.vocables.activity.VocableSearchActivity;
 import com.rubengees.vocables.adapter.UnitAdapter;
 import com.rubengees.vocables.adapter.VocableAdapter;
 import com.rubengees.vocables.adapter.VocableListAdapter;
@@ -195,6 +196,10 @@ public class VocableListFragment extends MainFragment implements UnitAdapter.OnI
                 Intent importIntent = new Intent(getActivity(), TransferActivity.class);
                 importIntent.putExtra("isImport", true);
                 startActivityForResult(importIntent, TransferActivity.REQUEST_IMPORT);
+                return true;
+            // AI-assisted change: Opens the additive global search without touching local filtering state.
+            case R.id.action_vocable_list_global_search:
+                startActivity(new Intent(getActivity(), VocableSearchActivity.class));
                 return true;
             case R.id.action_vocable_list_sort:
                 SortDialog sortDialog = SortDialog.newInstance(mode);

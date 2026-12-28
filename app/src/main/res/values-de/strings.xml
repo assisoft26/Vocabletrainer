@@ -197,4 +197,5 @@
     <string name="vocable_search_no_results">Keine Vokabeln gefunden.</string>
     <string name="vocable_search_found">gefunden</string>
     <string name="vocable_search_result_unit">Lektion: %1$s</string>
+    <string name="menu_vocable_list_global_search">Alle Vokabeln durchsuchen</string>
 </resources>
