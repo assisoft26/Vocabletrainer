@@ -3,13 +3,16 @@ package com.rubengees.vocables.data;
 import android.content.Context;
 import android.support.annotation.NonNull;
 
+import com.rubengees.vocables.pojo.MeaningList;
 import com.rubengees.vocables.pojo.Unit;
 import com.rubengees.vocables.pojo.Vocable;
+import com.rubengees.vocables.pojo.VocableSearchResult;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -163,5 +166,78 @@ public class VocableManager {
 
     public void updateUnit(Unit unit) {
         db.updateUnit(unit);
+    }
+
+    // AI-assisted change: Searches every vocable in every unit without modifying the in-memory data.
+    public List<VocableSearchResult> searchVocables(@NonNull String query,
+                                                    @NonNull VocableSearchOptions options) {
+        List<VocableSearchResult> results = new ArrayList<>();
+        String normalizedQuery = query.trim().toLowerCase(Locale.ROOT);
+
+        if (normalizedQuery.isEmpty() || !options.hasAnyField()) {
+            return results;
+        }
+
+        String[] terms = normalizedQuery.split("\\s+");
+
+        for (Unit unit : units.values()) {
+            for (Vocable vocable : unit.getVocables()) {
+                if (matchesAllTerms(unit, vocable, terms, options)) {
+                    results.add(new VocableSearchResult(unit, vocable));
+                }
+            }
+        }
+
+        return results;
+    }
+
+    // AI-assisted change: A vocable matches when every query term occurs in at least one enabled field.
+    private boolean matchesAllTerms(Unit unit, Vocable vocable, String[] terms,
+                                    VocableSearchOptions options) {
+        for (String term : terms) {
+            if (!matchesTerm(unit, vocable, term, options)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // AI-assisted change: Checks a single normalized term against the selected search fields.
+    private boolean matchesTerm(Unit unit, Vocable vocable, String term,
+                                VocableSearchOptions options) {
+        if (options.isSearchFirstMeaning()
+                && containsTerm(vocable.getFirstMeaningList(), term)) {
+            return true;
+        }
+
+        if (options.isSearchSecondMeaning()
+                && containsTerm(vocable.getSecondMeaningList(), term)) {
+            return true;
+        }
+
+        if (options.isSearchHint() && vocable.getHint() != null
+                && normalize(vocable.getHint()).contains(term)) {
+            return true;
+        }
+
+        return options.isSearchUnitTitle() && unit.getTitle() != null
+                && normalize(unit.getTitle()).contains(term);
+    }
+
+    // AI-assisted change: Meaning lists may contain several translations, so all entries are checked.
+    private boolean containsTerm(MeaningList meaningList, String term) {
+        for (String meaning : meaningList) {
+            if (normalize(meaning).contains(term)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // AI-assisted change: Locale.ROOT keeps matching independent from the device locale.
+    private String normalize(String value) {
+        return value.toLowerCase(Locale.ROOT);
     }
 }
